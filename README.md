@@ -32,3 +32,9 @@
 ## Архитектура
 
 C4-диаграммы описывают [контекст](docs/c4/01-context.puml), [контейнеры](docs/c4/02-container.puml) и [компоненты](docs/c4/03-component.puml).
+
+## Диалог с ботом
+
+На скриншоте ответы на `/start`, `/convert 100 USD EUR`, `/weather Minsk` и `/joke`.
+
+![Ответы Telegram-бота на команды](docs/telegram-dialog.png)
