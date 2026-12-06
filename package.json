@@ -1,0 +1,12 @@
+{
+  "name": "week1-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23"
+  }
+}
