@@ -1,0 +1,17 @@
+@startuml
+!pragma layout smetana
+title C4 — Контекст Telegram-бота
+left to right direction
+actor "Пользователь" as user
+rectangle "Telegram\n[Внешняя система]" as telegram
+rectangle "Telegram-бот\n[Программная система]" as bot
+rectangle "Open-Meteo\n[Внешняя система]" as weather
+rectangle "Frankfurter\n[Внешняя система]" as rates
+rectangle "JokeAPI\n[Внешняя система]" as jokes
+user --> telegram : Отправляет команды и читает ответы
+telegram --> bot : Доставляет обновления по HTTPS
+bot --> telegram : Отправляет ответы через Bot API
+bot --> weather : Запрашивает погоду
+bot --> rates : Запрашивает курсы валют
+bot --> jokes : Запрашивает шутки
+@enduml

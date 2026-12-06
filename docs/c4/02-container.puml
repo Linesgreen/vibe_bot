@@ -1,0 +1,21 @@
+@startuml
+!pragma layout smetana
+title C4 — Контейнеры Telegram-бота
+left to right direction
+actor "Пользователь" as user
+rectangle "Telegram / Bot API" as telegram
+rectangle "Cloudflare Tunnel\n[Внешняя инфраструктура]" as tunnel
+rectangle "Telegram-бот [Программная система]" {
+  rectangle "HTTP-приложение\n[Контейнер: Node.js, Hono]" as app
+}
+rectangle "Open-Meteo" as weather
+rectangle "Frankfurter" as rates
+rectangle "JokeAPI" as jokes
+user --> telegram : Команды и ответы
+telegram --> tunnel : POST обновления по HTTPS
+tunnel --> app : POST /telegram/webhook
+app --> telegram : Регистрация вебхука и ответы
+app --> weather : HTTPS
+app --> rates : HTTPS
+app --> jokes : HTTPS
+@enduml

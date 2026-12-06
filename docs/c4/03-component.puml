@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+title C4 — Компоненты Telegram-бота
+left to right direction
+rectangle "Telegram / Bot API" as telegram
+rectangle "HTTP-приложение [Node.js, Hono]" {
+  package presentation {
+    component "HTTP-приложение" as http
+    component "Роутер вебхука" as webhook
+    component "Роутер сообщений" as router
+  }
+  package application {
+    component "Список команд" as start
+    component "Погода" as weather
+    component "Конвертация валют" as convert
+    component "Шутка" as joke
+  }
+  package adapters {
+    component "Клиент Telegram" as tg
+    component "Клиент погоды" as weatherApi
+    component "Клиент Frankfurter" as ratesApi
+    component "Клиент JokeAPI" as jokeApi
+  }
+}
+rectangle "Open-Meteo" as meteo
+rectangle "Frankfurter" as frankfurter
+rectangle "JokeAPI" as jokeService
+telegram --> http : POST /telegram/webhook
+http --> webhook
+webhook --> router : После проверки секрета
+router --> start : /start
+router --> weather : /weather
+router --> convert : /convert
+router --> joke : /joke
+start --> tg
+weather --> tg
+convert --> tg
+joke --> tg
+weather --> weatherApi
+convert --> ratesApi
+joke --> jokeApi
+tg --> telegram : Bot API
+weatherApi --> meteo : Геокодирование и текущая температура
+ratesApi --> frankfurter : Курс валютной пары
+jokeApi --> jokeService : Шутка по категории
+@enduml
